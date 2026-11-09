@@ -1,0 +1,35 @@
+1. Analisis Tren Waktu & Musiman (Time-Series)
+memanfaatkan kolom TransactionDate
+
+- Bagaimana pola total revenue harian, mingguan, dan bulanan sepanjang tahun? Apakah ada lonjakan (spike) di bulan-bulan tertentu (misal kuartal akhir atau musim liburan)?
+- Jam atau hari apa dalam seminggu yang mencatatkan volume transaksi paling tinggi (peak hours/days)?
+- Apakah tren pembelian produk tertentu berubah seiring berjalannya waktu atau musim?
+
+2. Performa Produk & Kategori (Product & Category Performance)
+memanfaatkan kolom ProductCategory, ProductID, Quantity, Price, dan TotalAmount
+
+- Kategori produk apa yang menyumbang total revenue terbesar bagi bisnis?
+- Produk apa saja yang masuk ke dalam jajaran top 10 best-selling products berdasarkan kuantitas penjualan dan revenue?
+- Kategori mana yang penjualannya tinggi tapi harga satuannya rendah (high volume, low margin) vs kategori sebaliknya?
+- Berapa rata-rata jumlah unit (Quantity) yang dibeli dalam sekali transaksi untuk masing-masing kategori produk?
+
+3. Dampak Diskon & Strategi Harga (Discount Impact Analysis)
+memanfaatkan kolom DiscountApplied(%) dan TotalAmount
+
+- Apakah pemberian persentase diskon yang besar (DiscountApplied(%)) benar-benar berbanding lurus dengan peningkatan volume penjualan atau total revenue?
+- Pada kisaran diskon berapa (misal 0-10%, 10-20%, >20%) transaksi mencapai titik paling optimal secara finansial?
+- Apakah ada kategori produk tertentu yang sangat bergantung pada diskon agar bisa terjual?
+
+4. Perilaku Pelanggan & Segmentasi (Customer Behavior & RFM)
+memanfaatkan kolom CustomerID, TransactionDate, dan TotalAmount
+
+- Siapa saja high-value customers (pelanggan dengan total pengeluaran kumulatif tertinggi)?
+- Berapa frekuensi rata-rata seorang pelanggan melakukan transaksi (repeat purchase rate)?
+- Bagaimana distribusi nilai transaksi per pelanggan (Average Order Value / AOV)? Apakah mayoritas pelanggan bertransaksi dalam nominal kecil atau besar?
+
+5. Analisis Geografis & Metode Pembayaran (Location & Payment Insights)
+memanfaatkan kolom StoreLocation (yang berisi alamat lengkap, kota, & state/kode pos) serta PaymentMethod
+
+- Wilayah/negara bagian (state atau kota dari StoreLocation) mana yang mencatatkan kontribusi revenue paling kuat?
+- Apakah ada preferensi metode pembayaran tertentu (PaymentMethod seperti Cash, Credit Card, dll.) yang mendominasi di wilayah atau kategori produk tertentu?
+- Bagaimana perbandingan rata-rata nilai transaksi antar metode pembayaran yang berbeda?
