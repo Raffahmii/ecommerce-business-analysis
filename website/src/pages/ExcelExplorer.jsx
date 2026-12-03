@@ -1,4 +1,4 @@
-﻿import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { ArrowLeft, Download, Table } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { excelPivots } from '../data/excel'
@@ -35,7 +35,9 @@ export default function ExcelExplorer() {
               <h3 className="text-sm font-bold text-ink">{p.title}</h3>
             </div>
             <p className="text-xs text-muted mb-3">{p.description}</p>
-            <ResultTable columns={p.data.columns} rows={p.data.rows} />
+            <div className={p.data.rows.length > 10 ? 'max-h-80 overflow-y-auto rounded-xl' : ''}>
+              <ResultTable columns={p.data.columns} rows={p.data.rows} />
+            </div>
           </div>
         ))}
       </div>

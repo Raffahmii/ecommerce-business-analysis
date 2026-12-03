@@ -1,7 +1,7 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell } from 'recharts'
 import ChartCard from '../ChartCard'
 import analysis from '../../data/generated/analysis.json'
-import { fmtUSD } from '../../lib/format'
+import { fmtUSD, fmtJt, fmtInt } from '../../lib/format'
 
 const brand = '#3F8A5F'
 const brandLight = '#A5D4B6'
@@ -14,7 +14,7 @@ const TT = ({ active, payload }) => {
     <div className="rounded-xl bg-white border border-line shadow-lg p-3 text-xs">
       <p className="font-semibold text-ink">{d.ProductCategory}</p>
       <p className="text-muted mt-1">Revenue: <b className="text-ink">{fmtUSD(d.revenue)}</b></p>
-      <p className="text-muted">Unit: <b className="text-ink">{d.units.toLocaleString('id-ID')}</b></p>
+      <p className="text-muted">Unit: <b className="text-ink">{fmtInt(d.units)}</b></p>
     </div>
   )
 }
@@ -25,7 +25,7 @@ export function CategoryBar() {
       <ResponsiveContainer width="100%" height={240}>
         <BarChart data={analysis.category} layout="vertical" margin={{ left: 10 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#E4F3EA" horizontal={false} />
-          <XAxis type="number" tick={{ fontSize: 11, fill: '#5C6B62' }} tickLine={false} tickFormatter={(v) => `$${(v / 1e6).toFixed(1)}jt`} />
+          <XAxis type="number" tick={{ fontSize: 11, fill: '#5C6B62' }} tickLine={false} tickFormatter={(v) => fmtJt(v)} />
           <YAxis type="category" dataKey="ProductCategory" tick={{ fontSize: 11, fill: '#5C6B62' }} tickLine={false} width={80} />
           <Tooltip content={<TT />} />
           <Bar dataKey="revenue" radius={[0, 6, 6, 0]}>
@@ -37,12 +37,12 @@ export function CategoryBar() {
   )
 }
 
-export function CategoryBox({ quartiles }) {
+export function CategoryBox() {
   const data = analysis.categoryQuartiles
   return (
     <ChartCard title="Sebaran Nilai Transaksi per Kategori" subtitle="Q1 – Median – Q3 (dalam USD)">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {data.map((d, i) => (
+        {data.map((d) => (
           <div key={d.ProductCategory} className="rounded-xl bg-brand-50 p-3 text-xs">
             <p className="font-semibold text-ink text-[11px] mb-2">{d.ProductCategory}</p>
             <div className="space-y-1.5">
@@ -61,7 +61,7 @@ function Row({ label, value, highlight }) {
   return (
     <div className="flex justify-between">
       <span className="text-muted">{label}</span>
-      <span className={highlight ? 'font-bold text-brand-800' : 'text-ink'}>${value.toFixed(2)}</span>
+      <span className={highlight ? 'font-bold text-brand-800' : 'text-ink'}>{fmtUSD(value, 2)}</span>
     </div>
   )
 }

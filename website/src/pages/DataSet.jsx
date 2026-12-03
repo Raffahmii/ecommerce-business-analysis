@@ -1,4 +1,4 @@
-﻿import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { ArrowLeft, Database, AlertTriangle, ListChecks, ExternalLink } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { datasetDictionary, cleaningSteps, limitations } from '../data/dataset'

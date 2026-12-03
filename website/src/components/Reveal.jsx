@@ -1,4 +1,4 @@
-﻿import { motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 
 export default function Reveal({ children, delay = 0, y = 16, className = '' }) {
   const reduce = useReducedMotion()

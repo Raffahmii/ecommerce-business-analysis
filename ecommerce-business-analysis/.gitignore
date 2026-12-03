@@ -1,29 +1,16 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
+# Data Mentah & Hasil Bersih (BESAR & RAHASIA)
+data/raw/
+data/interim/
+data/processed/
 
-# Jupyter Notebook
+# Sampah Jupyter
 .ipynb_checkpoints/
+*checkpoint.ipynb
 
-# Virtual Environment
-venv/
-env/
-.venv/
-
-# OS Files
+# File Sampah Sistem & VSCode
+.vscode/
 .DS_Store
 Thumbs.db
 
-# Excel temporary files
-~$*.xlsx
-
-# Environment variables
-.env
-
-# VS Code
-.vscode/
-
-# Temporary files
-*.tmp
-*.log
+# File Excel sementara (opsional, kalau mau .xlsx diupload, hapus baris ini)
+# excel/*.csv

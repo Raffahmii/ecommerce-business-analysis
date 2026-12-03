@@ -1,4 +1,4 @@
-﻿import { Mail, ExternalLink } from 'lucide-react'
+import { Mail, ExternalLink } from 'lucide-react'
 import { site } from '../data/site'
 
 // ── Ikon brand (SVG inline, aman dari perubahan lucide-react) ────────────

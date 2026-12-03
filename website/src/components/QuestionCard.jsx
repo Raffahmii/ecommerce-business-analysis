@@ -7,35 +7,53 @@ const iconMap = {
   optimization: Settings2,
 }
 
-export default function QuestionCard({ item, index, href = '#analisis' }) {
+// Tiap pertanyaan langsung ke pilar yang menjawabnya (id ada di data/pillars.js)
+const targetMap = {
+  sales: '#waktu',
+  customer: '#pelanggan',
+  optimization: '#diskon',
+}
+
+export default function QuestionCard({ item, index, href }) {
   const reduce = useReducedMotion()
   const Icon = iconMap[item.id] || TrendingUp
+  const link = href ?? targetMap[item.id] ?? '#analisis'
 
   return (
     <motion.a
-      href={href}
+      href={link}
       initial={reduce ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -4 }}
-      className="group relative flex flex-col rounded-2xl border border-line bg-white p-6 transition-all hover:border-brand-300 hover:shadow-lg"
+      whileHover={reduce ? undefined : { y: -4 }}
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white p-6 sm:p-7 transition-all hover:border-brand-300 hover:shadow-lg"
     >
       {/* Ornamen sudut */}
-      <div className="absolute top-0 right-0 w-24 h-24 bg-brand-50 rounded-bl-[4rem] opacity-60 group-hover:bg-brand-100 transition-colors pointer-events-none" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-0 top-0 h-28 w-28 rounded-bl-[5rem] bg-brand-50 transition-colors group-hover:bg-brand-100"
+      />
+      {/* Nomor besar */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute right-5 top-3 text-4xl font-extrabold tabular-nums text-brand-200 transition-colors group-hover:text-brand-300"
+      >
+        {String(index + 1).padStart(2, '0')}
+      </span>
 
-      <div className="relative">
-        <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-brand-100 text-brand-800 group-hover:bg-brand-700 group-hover:text-white transition-all duration-300 group-hover:scale-110">
-          <Icon size={20} />
+      <div className="relative flex flex-1 flex-col">
+        <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-100 text-brand-800 transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-700 group-hover:text-white">
+          <Icon size={22} />
         </div>
 
-        <h3 className="mt-4 text-lg font-bold text-ink">{item.title}</h3>
-        <p className="mt-2 text-sm text-muted leading-relaxed flex-1">{item.desc}</p>
+        <h3 className="mt-5 text-lg font-bold leading-snug text-ink">{item.title}</h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{item.desc}</p>
 
-        <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
+        <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-xs font-semibold text-brand-700">
           Lihat analisis
           <ArrowRight
-            size={14}
+            size={16}
             className="transition-transform group-hover:translate-x-1"
           />
         </div>

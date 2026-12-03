@@ -1,4 +1,4 @@
-﻿export const project = {
+export const project = {
   title: 'E-commerce Business Performance & Customer Segmentation Analysis',
   subtitle: 'Dari 100.000 baris transaksi ke keputusan bisnis',
   status: 'In Progress', // ganti ke 'Completed' setelah Tableau selesai

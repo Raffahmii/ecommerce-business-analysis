@@ -1,6 +1,6 @@
+import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import { Lightbulb, AlertCircle, Code2 } from 'lucide-react'
-import Reveal from './Reveal'
 
 export default function PillarSection({ pillar, children, reversed }) {
   const reduce = useReducedMotion()
@@ -43,13 +43,13 @@ export default function PillarSection({ pillar, children, reversed }) {
 
         <div className="mt-3 flex flex-wrap gap-1.5">
           {pillar.sqlRefs.map((ref) => (
-            <a
+            <Link
               key={ref}
-              href={`/sql#${ref}`}
+              to={{ pathname: '/sql', hash: `#${ref}` }}
               className="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full bg-brand-100 text-brand-800 hover:bg-brand-200 transition-colors font-medium"
             >
               <Code2 size={11} /> {ref}
-            </a>
+            </Link>
           ))}
         </div>
       </div>

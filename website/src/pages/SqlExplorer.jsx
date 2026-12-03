@@ -1,9 +1,16 @@
-﻿import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import SqlViewer from '../components/SqlViewer'
 import ResultTable from '../components/ResultTable'
 import { sqlQueries } from '../data/sql'
 import { ArrowLeft, Download } from 'lucide-react'
 import { Link } from 'react-router-dom'
+
+// Nama file harus sama persis dengan isi public/downloads/
+const sqlFiles = [
+  { file: '01_create_table.sql',      label: '01 · Create table' },
+  { file: '02_business_analysis.sql', label: '02 · Business analysis' },
+  { file: '03_advanced_analysis.sql', label: '03 · Advanced analysis' },
+]
 
 export default function SqlExplorer() {
   useDocumentTitle('SQL Explorer — Case Study', 'Kumpulan query SQL yang dipakai untuk analisis.')
@@ -19,9 +26,18 @@ export default function SqlExplorer() {
           <h1 className="text-2xl sm:text-3xl font-bold text-ink mt-1">SQL Explorer</h1>
           <p className="mt-2 text-muted max-w-2xl">Setiap query di bawah punya satu pertanyaan bisnis, SQL yang sudah dibersihkan, dan snapshot hasil aslinya.</p>
         </div>
-        <a href="/downloads/queries.sql" download className="inline-flex items-center gap-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium px-4 py-2">
-          <Download size={14} /> Unduh .sql
-        </a>
+        <div className="flex flex-wrap gap-2">
+          {sqlFiles.map((f) => (
+            <a
+              key={f.file}
+              href={`/downloads/${f.file}`}
+              download
+              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white hover:border-brand-300 hover:shadow-sm text-ink text-xs font-medium px-3 py-2 transition-all"
+            >
+              <Download size={13} className="text-brand-700" /> {f.label}
+            </a>
+          ))}
+        </div>
       </div>
 
       <div className="grid lg:grid-cols-[220px_1fr] gap-8">
@@ -41,7 +57,7 @@ export default function SqlExplorer() {
 
         <div className="space-y-12">
           {sqlQueries.map((q) => (
-            <section key={q.id} id={q.id} className="scroll-mt-24">
+            <section key={q.id} id={q.id}>
               <div className="flex items-baseline gap-2">
                 <span className="text-[11px] font-mono text-brand-700">{q.id}</span>
                 <h2 className="text-lg font-bold text-ink">{q.title}</h2>

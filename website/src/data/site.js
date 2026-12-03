@@ -1,4 +1,4 @@
-﻿export const site = {
+export const site = {
   name: 'M Raffa Izzel Hendro',
   shortName: 'Raffa',
   initials: 'RI',

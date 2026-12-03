@@ -1,9 +1,9 @@
-﻿import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export default function NotFound() {
-  useDocumentTitle('Halaman tidak ditemukan — Case Study')
+  useDocumentTitle('Halaman tidak ditemukan — Case Study', 'Halaman yang kamu cari tidak ditemukan.')
   return (
     <section className="max-w-xl mx-auto px-4 py-24 text-center">
       <p className="text-sm font-semibold tracking-wider uppercase text-brand-700">404</p>

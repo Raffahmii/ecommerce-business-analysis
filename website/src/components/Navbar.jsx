@@ -45,14 +45,14 @@ export default function Navbar() {
   const anchorHref = (id) => (onHome ? `#${id}` : `/#${id}`)
 
   return (
+    // TAMBAHKAN hidden md:block DI SINI BIAR HILANG DI MOBILE
     <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
+      className={`hidden md:block fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         scrolled
           ? 'bg-white/80 backdrop-blur-xl border-b border-line shadow-[0_1px_0_rgba(31,66,48,0.04)]'
           : 'bg-transparent'
       }`}
     >
-      {/* Gradient border bawah saat scroll */}
       <div
         aria-hidden
         className={`absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-brand-300 to-transparent transition-opacity duration-300 ${
@@ -61,13 +61,11 @@ export default function Navbar() {
       />
 
       <nav className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
         <Link
           to="/"
           aria-label={`${site.name} — beranda`}
           className="group relative flex items-center"
         >
-          {/* Pulse ring */}
           <motion.span
             aria-hidden
             className="absolute inset-0 rounded-xl bg-brand-400/30"
@@ -84,7 +82,6 @@ export default function Navbar() {
           </motion.span>
         </Link>
 
-        {/* Anchor desktop — pill aktif */}
         <div className="hidden md:flex items-center gap-1 relative">
           {anchors.map((a) => {
             const isActive = onHome && active === a.id
@@ -111,7 +108,6 @@ export default function Navbar() {
           })}
         </div>
 
-        {/* Tombol kanan desktop */}
         <motion.a
           href={site.mainPortfolioUrl}
           target="_blank"
@@ -123,9 +119,6 @@ export default function Navbar() {
           Portfolio Utama
           <ExternalLink size={14} className="transition-transform group-hover:translate-x-0.5" />
         </motion.a>
-
-        {/* Placeholder mobile */}
-        <div className="md:hidden w-10 h-10" aria-hidden />
       </nav>
     </header>
   )

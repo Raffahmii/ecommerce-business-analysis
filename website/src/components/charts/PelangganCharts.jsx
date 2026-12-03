@@ -1,10 +1,9 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell } from 'recharts'
 import ChartCard from '../ChartCard'
 import analysis from '../../data/generated/analysis.json'
-import { fmtUSD } from '../../lib/format'
+import { fmtUSD, fmtInt } from '../../lib/format'
 
 const brand = '#3F8A5F'
-const brandLight = '#A5D4B6'
 
 export function FrequencyBar() {
   return (
@@ -14,7 +13,7 @@ export function FrequencyBar() {
           <CartesianGrid strokeDasharray="3 3" stroke="#E4F3EA" vertical={false} />
           <XAxis dataKey="orders" tick={{ fontSize: 11, fill: '#5C6B62' }} tickLine={false} tickFormatter={(v) => `${v}×`} />
           <YAxis tick={{ fontSize: 11, fill: '#5C6B62' }} tickLine={false} tickFormatter={(v) => v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v} />
-          <Tooltip formatter={(v) => v.toLocaleString('id-ID')} />
+          <Tooltip formatter={(v) => fmtInt(v)} />
           <Bar dataKey="customers" name="Pelanggan" fill={brand} radius={[6, 6, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
@@ -60,7 +59,7 @@ export function RfmSegments() {
           <CartesianGrid strokeDasharray="3 3" stroke="#E4F3EA" horizontal={false} />
           <XAxis type="number" tick={{ fontSize: 11, fill: '#5C6B62' }} tickLine={false} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
           <YAxis type="category" dataKey="segment" tick={{ fontSize: 10, fill: '#5C6B62' }} tickLine={false} width={120} />
-          <Tooltip formatter={(v) => `${v.toLocaleString('id-ID')} pelanggan`} />
+          <Tooltip formatter={(v) => `${fmtInt(v)} pelanggan`} />
           <Bar dataKey="customers" radius={[0, 6, 6, 0]}>
             {analysis.rfmSegments.map((_, i) => <Cell key={i} fill={colors[i]} />)}
           </Bar>

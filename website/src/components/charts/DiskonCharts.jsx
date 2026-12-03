@@ -1,7 +1,7 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
 import ChartCard from '../ChartCard'
 import analysis from '../../data/generated/analysis.json'
-import { fmtUSD } from '../../lib/format'
+import { fmtUSD, fmtJt } from '../../lib/format'
 
 const brand = '#3F8A5F'
 
@@ -24,7 +24,7 @@ export function DiscountBar() {
         <BarChart data={analysis.discount}>
           <CartesianGrid strokeDasharray="3 3" stroke="#E4F3EA" vertical={false} />
           <XAxis dataKey="DiscountRange" tick={{ fontSize: 11, fill: '#5C6B62' }} tickLine={false} />
-          <YAxis tick={{ fontSize: 11, fill: '#5C6B62' }} tickLine={false} tickFormatter={(v) => `$${(v / 1e6).toFixed(1)}jt`} />
+          <YAxis tick={{ fontSize: 11, fill: '#5C6B62' }} tickLine={false} tickFormatter={(v) => fmtJt(v)} />
           <Tooltip content={<TT />} />
           <Bar dataKey="revenue" name="Revenue" fill={brand} radius={[6, 6, 0, 0]} />
         </BarChart>

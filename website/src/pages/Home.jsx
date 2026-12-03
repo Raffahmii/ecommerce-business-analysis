@@ -1,7 +1,18 @@
-﻿import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { ArrowRight, FileText, Sparkles, ChevronDown, Eye } from 'lucide-react'
+import {
+  ArrowRight,
+  FileText,
+  Sparkles,
+  ChevronDown,
+  Eye,
+  DollarSign,
+  Receipt,
+  ShoppingCart,
+  Repeat,
+  Percent,
+  Package,
+} from 'lucide-react'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import Typewriter from '../components/Typewriter'
 import Marquee from '../components/Marquee'
@@ -34,6 +45,9 @@ import { DiscountBar, CorrelationCard } from '../components/charts/DiskonCharts'
 import { FrequencyBar, TopCustomersTable, RfmSegments } from '../components/charts/PelangganCharts'
 import { StatesBar, PaymentPie, PaymentByCategory } from '../components/charts/LokasiCharts'
 
+const TYPEWRITER_WORDS = ['100.000 baris transaksi', '1 cerita bisnis']
+const MARQUEE_ITEMS = ['Python', 'Pandas', 'SQL', 'Excel', 'Tableau', 'NumPy', 'Matplotlib']
+
 export default function Home() {
   useDocumentTitle(
     'E-commerce Business Performance & Customer Segmentation Analysis — M Raffa Izzel Hendro',
@@ -54,7 +68,7 @@ export default function Home() {
       <Hero onPreviewClick={() => setLightboxOpen(true)} />
 
       {/* ── 1. Pertanyaan Bisnis ─────────────────────────── */}
-      <section id="pertanyaan" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <section id="pertanyaan" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
         <Reveal>
           <SectionHeader
             eyebrow="Pertanyaan Bisnis"
@@ -63,7 +77,7 @@ export default function Home() {
           />
         </Reveal>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
           {project.questions.map((q, i) => (
             <QuestionCard key={q.id} item={q} index={i} />
           ))}
@@ -71,8 +85,8 @@ export default function Home() {
       </section>
 
       {/* ── 2. Ringkasan ─────────────────────────────────── */}
-      <section id="ringkasan" className="bg-brand-50 border-y border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <section id="ringkasan" className="border-y border-line bg-brand-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
           <Reveal>
             <SectionHeader
               eyebrow="Ringkasan"
@@ -81,7 +95,7 @@ export default function Home() {
             />
           </Reveal>
 
-          <div className="mt-10 grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {project.summaryCards.map((s, i) => (
               <SummaryCard key={s.key} item={s} index={i} />
             ))}
@@ -89,8 +103,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 3. KPI Strip ─────────────────────────────────── */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      {/* ── 3. KPI ───────────────────────────────────────── */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
         <Reveal>
           <SectionHeader
             eyebrow="KPI Utama"
@@ -99,11 +113,14 @@ export default function Home() {
           />
         </Reveal>
 
-        <div className="mt-10 grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           <KpiCard
             index={0}
             item={{
               label: 'Total Revenue',
+              icon: DollarSign,
+              featured: true,
+              wide: true,
               prefix: '$',
               value: analysis.kpi.revenue,
               decimals: 0,
@@ -114,6 +131,7 @@ export default function Home() {
             index={1}
             item={{
               label: 'Transaksi',
+              icon: Receipt,
               value: analysis.kpi.rows,
               decimals: 0,
               note: 'baris data bersih',
@@ -123,6 +141,7 @@ export default function Home() {
             index={2}
             item={{
               label: 'Avg. Order Value',
+              icon: ShoppingCart,
               prefix: '$',
               value: analysis.kpi.aov,
               decimals: 2,
@@ -133,6 +152,7 @@ export default function Home() {
             index={3}
             item={{
               label: 'Repeat Rate',
+              icon: Repeat,
               value: analysis.kpi.repeat_pct,
               decimals: 2,
               suffix: '%',
@@ -143,6 +163,7 @@ export default function Home() {
             index={4}
             item={{
               label: 'Diskon Rata-rata',
+              icon: Percent,
               value: analysis.kpi.avg_discount,
               decimals: 2,
               suffix: '%',
@@ -153,6 +174,8 @@ export default function Home() {
             index={5}
             item={{
               label: 'Qty / Transaksi',
+              icon: Package,
+              wide: true,
               value: analysis.kpi.avg_qty,
               decimals: 2,
               note: 'rata-rata unit',
@@ -162,8 +185,8 @@ export default function Home() {
       </section>
 
       {/* ── 4. Alur Kerja ────────────────────────────────── */}
-      <section className="bg-brand-50 border-y border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <section className="border-y border-line bg-brand-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
           <Reveal>
             <SectionHeader
               eyebrow="Alur Kerja"
@@ -173,7 +196,7 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="mt-12">
+            <div className="mt-12 rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-8 lg:p-10">
               <Timeline steps={project.workflow} />
             </div>
           </Reveal>
@@ -203,7 +226,7 @@ export default function Home() {
           {/* Pilar 2: Kategori */}
           <PillarSection pillar={pillars[1]} reversed>
             <CategoryBar />
-            <CategoryBox quartiles={analysis.categoryQuartiles} />
+            <CategoryBox />
           </PillarSection>
 
           {/* Pilar 3: Diskon */}
@@ -355,7 +378,7 @@ function Hero({ onPreviewClick }) {
   return (
     <section
       id="overview"
-      className="relative flex min-h-[calc(100vh-4rem)] flex-col overflow-hidden"
+      className="relative flex min-h-[calc(100svh-8rem)] md:min-h-[calc(100svh-4rem)] flex-col overflow-hidden"
     >
       {/* Blob dekoratif */}
       <motion.div
@@ -414,7 +437,7 @@ function Hero({ onPreviewClick }) {
             >
               Dari{' '}
               <Typewriter
-                words={['100.000 baris transaksi', '1 cerita bisnis']}
+                words={TYPEWRITER_WORDS}
                 className="text-brand-700 font-semibold"
               />{' '}
               ke keputusan bisnis yang lebih jelas.
@@ -436,17 +459,18 @@ function Hero({ onPreviewClick }) {
                   className="transition-transform group-hover:translate-x-0.5"
                 />
               </a>
-              <Link
-                to="/sql"
+              <a
+                href="#bukti"
                 className="group inline-flex items-center gap-2 rounded-xl bg-white border border-line hover:border-brand-300 text-ink font-medium px-5 py-3 transition-all hover:shadow-md hover:-translate-y-0.5"
               >
                 <FileText size={16} /> Lihat Bukti
-              </Link>
+              </a>
             </motion.div>
           </div>
 
           <div className="lg:pl-4">
             <button
+              type="button"
               onClick={onPreviewClick}
               aria-label="Perbesar preview dashboard"
               className="block w-full text-left group relative"
@@ -478,9 +502,7 @@ function Hero({ onPreviewClick }) {
       </div>
 
       <div className="relative">
-        <Marquee
-          items={['Python', 'Pandas', 'SQL', 'Excel', 'Tableau', 'NumPy', 'Matplotlib']}
-        />
+        <Marquee items={MARQUEE_ITEMS} />
       </div>
     </section>
   )

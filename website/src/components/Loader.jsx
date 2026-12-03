@@ -2,26 +2,44 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { site } from '../data/site'
 
+// Loader hanya tampil sekali per sesi tab. Tanpa ini, setiap kali halaman
+// di-reload / dibuka ulang pengunjung harus menunggu animasi ±1,6 detik lagi.
+const SEEN_KEY = 'ra-loader-seen'
+const seenBefore = () => {
+  try { return sessionStorage.getItem(SEEN_KEY) === '1' } catch { return false }
+}
+
 export default function Loader({ children }) {
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(() => !seenBefore())
   const [progress, setProgress] = useState(0)
   const reduce = useReducedMotion()
 
   useEffect(() => {
+    if (seenBefore()) return
     // Simulasi progress; sesuaikan durasi sesuai kebutuhan
     const start = performance.now()
-    const duration = 1400
+    const duration = 1100
     let raf
+    let timer
     const tick = (now) => {
       const p = Math.min((now - start) / duration, 1)
       // Easing ease-out
       const eased = 1 - Math.pow(1 - p, 3)
       setProgress(Math.round(eased * 100))
-      if (p < 1) raf = requestAnimationFrame(tick)
-      else setTimeout(() => setLoading(false), 250)
+      if (p < 1) {
+        raf = requestAnimationFrame(tick)
+      } else {
+        timer = setTimeout(() => {
+          try { sessionStorage.setItem(SEEN_KEY, '1') } catch { /* abaikan */ }
+          setLoading(false)
+        }, 200)
+      }
     }
     raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    return () => {
+      cancelAnimationFrame(raf)
+      clearTimeout(timer)
+    }
   }, [])
 
   return (
@@ -32,6 +50,8 @@ export default function Loader({ children }) {
             key="loader"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.5, ease: 'easeInOut' } }}
+            role="status"
+            aria-live="polite"
             className="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center"
           >
             {/* Blob dekoratif */}

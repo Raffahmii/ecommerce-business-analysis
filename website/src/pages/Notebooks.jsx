@@ -1,4 +1,4 @@
-﻿import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { ArrowLeft, BookOpen, Download, ExternalLink } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { notebooks } from '../data/notebooks'
@@ -82,10 +82,6 @@ export default function Notebooks() {
             </div>
           )
         })}
-      </div>
-
-      <div className="mt-8 rounded-xl bg-brand-50 border border-line p-4 text-xs text-muted leading-relaxed">
-        <strong>Catatan Teknis:</strong> File HTML di atas di-generate menggunakan <code>jupyter nbconvert --to html</code> dan diletakkan di dalam folder <code>public/notebooks/</code>. Jika tautan menghasilkan 404, pastikan file HTML tersebut sudah ada di folder public.
       </div>
     </div>
   )

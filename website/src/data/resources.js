@@ -1,51 +1,46 @@
+import { site } from './site'
+
+// `route` = halaman internal (pakai <Link>), `href` = tautan luar.
+// `meta` menggantikan `size` yang sebelumnya angka karangan; ukuran file asli tidak diketahui di kode.
 export const resources = [
   {
     id: 'sql',
     title: 'SQL Queries',
-    desc: 'Kumpulan query SQL untuk data quality check, business analysis, dan advanced analysis.',
+    desc: 'Query SQL untuk membuat tabel, business analysis, dan advanced analysis, lengkap dengan snapshot hasilnya.',
     type: 'SQL',
-    file: 'queries.sql',
-    href: '#',
+    meta: '3 file .sql',
     route: '/sql',
-    size: '4 KB',
   },
   {
     id: 'excel',
     title: 'Excel Dashboard',
-    desc: 'File Excel berisi 8 pivot table dan executive dashboard.',
+    desc: 'Dashboard Excel dengan 8 pivot table dan executive dashboard.',
     type: 'Excel',
-    file: 'analysis_dashboard.xlsx',
-    href: '#',
+    meta: '.xlsx · 8 pivot',
     route: '/excel',
-    size: '1.2 MB',
   },
   {
     id: 'notebooks',
     title: 'Python Notebooks',
-    desc: '5 notebook mulai dari data cleaning, EDA, sampai import ke SQL.',
+    desc: '5 notebook mulai dari data cleaning, EDA, sampai import ke SQL. Bisa dibaca online atau diunduh.',
     type: 'Jupyter',
-    file: 'notebooks.zip',
-    href: '#',
+    meta: '5 notebook',
     route: '/notebooks',
-    size: '3.5 MB',
   },
   {
     id: 'data',
     title: 'Dataset Dictionary',
     desc: 'Penjelasan 13 kolom, langkah cleaning, dan catatan limitasi.',
-    type: 'Markdown',
-    file: 'data_dictionary.md',
-    href: '#',
+    type: 'Dataset',
+    meta: '13 kolom',
     route: '/data',
-    size: '12 KB',
   },
   {
     id: 'github',
     title: 'GitHub Repository',
     desc: 'Source code lengkap: notebook, SQL, Excel, dan file pendukung lainnya.',
     type: 'GitHub',
-    file: 'ecommerce-business-analysis',
-    href: 'https://github.com/Raffahmii/ecommerce-business-analysis',
-    size: 'Repo',
+    meta: 'Repo',
+    href: site.githubAnalysis,
   },
-];
+]

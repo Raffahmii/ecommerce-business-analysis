@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useInView, useReducedMotion } from 'motion/react'
 
 export default function CountUp({
@@ -13,23 +13,24 @@ export default function CountUp({
   const inView = useInView(ref, { once: true, margin: '-50px' })
   const reduce = useReducedMotion()
   const [display, setDisplay] = useState(reduce ? value : 0)
-  const started = useRef(false)
 
   useEffect(() => {
-    if (!inView || started.current) return
-    started.current = true
-    if (reduce) { setDisplay(value); return }
-
+    if (!inView) return
+    if (reduce) {
+      setDisplay(value)
+      return
+    }
+    let raf
     const start = performance.now()
     const tick = (now) => {
       const p = Math.min((now - start) / (duration * 1000), 1)
       const eased = 1 - Math.pow(1 - p, 3)
-      // Selama animasi, buang nilai desimal yang berlebih biar tidak numpuk
-      const current = value * eased
-      setDisplay(current)
-      if (p < 1) requestAnimationFrame(tick)
+      setDisplay(value * eased)
+      if (p < 1) raf = requestAnimationFrame(tick)
     }
-    requestAnimationFrame(tick)
+    raf = requestAnimationFrame(tick)
+    // dibatalkan kalau komponen unmount / pindah halaman di tengah animasi
+    return () => cancelAnimationFrame(raf)
   }, [inView, value, duration, reduce])
 
   const formatted = display.toLocaleString('id-ID', {

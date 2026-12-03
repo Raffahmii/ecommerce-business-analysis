@@ -1,4 +1,4 @@
-﻿export default function SectionHeader({ eyebrow, title, desc, align = 'left' }) {
+export default function SectionHeader({ eyebrow, title, desc, align = 'left' }) {
   const alignCls = align === 'center' ? 'text-center mx-auto' : ''
   return (
     <div className={`max-w-2xl ${alignCls}`}>

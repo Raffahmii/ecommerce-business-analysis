@@ -1,0 +1,9 @@
+# Abaikan folder panduan lokal dan AI
+_panduan_lokal/
+planning/
+
+
+# Abaikan file sistem & editor
+.vscode/
+.DS_Store
+Thumbs.db

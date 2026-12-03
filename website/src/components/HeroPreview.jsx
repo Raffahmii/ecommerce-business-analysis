@@ -1,5 +1,6 @@
-﻿import { motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import analysis from '../data/generated/analysis.json'
+import { fmtUSD, fmtJt, fmtInt } from '../lib/format'
 
 export default function HeroPreview() {
   const reduce = useReducedMotion()
@@ -37,9 +38,9 @@ export default function HeroPreview() {
         <div className="p-5 sm:p-6 space-y-4">
           {/* Tiga tile KPI */}
           <div className="grid grid-cols-3 gap-2.5">
-            <Tile label="Revenue" value={`$${(kpi.revenue / 1e6).toFixed(2)} jt`} delay={0.1} />
-            <Tile label="Transaksi" value={kpi.rows.toLocaleString('id-ID')} delay={0.2} />
-            <Tile label="AOV" value={`$${kpi.aov.toFixed(2)}`} delay={0.3} />
+            <Tile label="Revenue" value={fmtJt(kpi.revenue, 2)} delay={0.1} />
+            <Tile label="Transaksi" value={fmtInt(kpi.rows)} delay={0.2} />
+            <Tile label="AOV" value={fmtUSD(kpi.aov, 2)} delay={0.3} />
           </div>
 
           {/* Chart mockup dengan shimmer */}

@@ -1,7 +1,7 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, PieChart, Pie, Cell } from 'recharts'
 import ChartCard from '../ChartCard'
 import analysis from '../../data/generated/analysis.json'
-import { fmtUSD } from '../../lib/format'
+import { fmtUSD, fmtInt } from '../../lib/format'
 
 const brand = '#3F8A5F'
 const colors = ['#1F4230', '#3F8A5F', '#7BBF95', '#A5D4B6']
@@ -28,10 +28,10 @@ export function PaymentPie() {
     <ChartCard title="Metode Bayar" subtitle="Keempat metode nyaris 25% masing-masing">
       <ResponsiveContainer width="100%" height={240}>
         <PieChart>
-          <Pie data={analysis.payment} dataKey="orders" nameKey="PaymentMethod" cx="50%" cy="50%" outerRadius={80} label={({ name, share_pct }) => `${name} ${share_pct.toFixed(0)}%`} labelLine={false}>
+          <Pie data={analysis.payment} dataKey="orders" nameKey="PaymentMethod" cx="50%" cy="50%" outerRadius={80} label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`} labelLine={false}>
             {analysis.payment.map((_, i) => <Cell key={i} fill={colors[i]} />)}
           </Pie>
-          <Tooltip formatter={(v, n) => `${v.toLocaleString('id-ID')} transaksi`} />
+          <Tooltip formatter={(v) => `${fmtInt(v)} transaksi`} />
         </PieChart>
       </ResponsiveContainer>
     </ChartCard>

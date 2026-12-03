@@ -34,6 +34,7 @@ ORDER BY "Month_Year" ASC;   -- diperbaiki: sebelumnya ORDER BY total_orders`,
         ['2023-04', '264',     '$60,840.79',   '$230.46'],
         ['2023-05', '8,388',   '$2,099,576.10','$250.31'],
         ['2023-06', '8,243',   '$2,066,364.82','$250.68'],
+        ['…',       '…',       '…',            '…'],
         ['2023-12', '8,473',   '$2,125,651.07','$250.87'],
         ['2024-01', '8,543',   '$2,128,345.28','$249.13'],
         ['2024-02', '8,076',   '$1,973,154.12','$244.32'],
@@ -59,7 +60,7 @@ ORDER BY "Month_Year" ASC;   -- diperbaiki: sebelumnya ORDER BY total_orders`,
   ROUND(AVG("TotalAmount")::numeric, 2) AS avg_amount
 FROM transactions
 GROUP BY discount_range
-ORDER BY discount_range;   -- diperbaiki: BETWEEN tumpang tindih di angka 5`,
+ORDER BY MIN("DiscountApplied");   -- diperbaiki: BETWEEN tumpang tindih di angka 5; urut numerik, bukan alfabet`,
     result: {
       columns: ['discount_range', 'total_orders', 'revenue', 'avg_amount'],
       rows: [
@@ -76,7 +77,7 @@ ORDER BY discount_range;   -- diperbaiki: BETWEEN tumpang tindih di angka 5`,
     title: 'Revenue per Hari',
     question: 'Hari apa yang paling ramai?',
     sql: `SELECT
-  TO_CHAR("TransactionDate", 'Day') AS day_name,
+  TO_CHAR("TransactionDate", 'FMDay') AS day_name,
   COUNT(*)              AS total_orders,
   ROUND(SUM("TotalAmount")::numeric, 2) AS revenue
 FROM transactions
@@ -88,8 +89,8 @@ ORDER BY revenue DESC;`,
         ['Thursday', '14,344', '$3,604,946.27'],
         ['Saturday', '14,354', '$3,581,301.90'],
         ['Friday',   '14,252', '$3,547,941.97'],
-        ['Sunday',   '14,291', '$3,535,349.55'],
         ['Wednesday','14,288', '$3,540,644.81'],
+        ['Sunday',   '14,291', '$3,535,349.55'],
         ['Tuesday',  '14,212', '$3,529,847.98'],
         ['Monday',   '14,259', '$3,493,463.02'],
       ],
@@ -169,5 +170,29 @@ ORDER BY revenue DESC;`,
       ],
     },
     insight: 'Kode AA/AE/AP mendominasi karena parsing alamat. Metode bayar nyaris 25% semua.',
+  },
+  {
+    id: 'q-7',
+    title: 'Revenue per Kategori',
+    question: 'Kategori produk mana yang paling besar kontribusinya terhadap revenue?',
+    sql: `SELECT
+  "ProductCategory",
+  COUNT(*)                              AS total_orders,
+  SUM("Quantity")                       AS units,
+  ROUND(SUM("TotalAmount")::numeric, 2) AS revenue,
+  ROUND(100.0 * SUM("TotalAmount") / SUM(SUM("TotalAmount")) OVER (), 1) AS share_pct
+FROM transactions
+GROUP BY "ProductCategory"
+ORDER BY revenue DESC;`,
+    result: {
+      columns: ['ProductCategory', 'total_orders', 'units', 'revenue', 'share_pct'],
+      rows: [
+        ['Books', '25,031', '126,047', '$6,257,837.04', '25.2'],
+        ['Clothing', '25,056', '125,044', '$6,205,502.35', '25.0'],
+        ['Electronics', '24,990', '125,347', '$6,196,734.76', '24.9'],
+        ['Home Decor', '24,923', '124,491', '$6,173,421.36', '24.9'],
+      ],
+    },
+    insight: 'Keempat kategori nyaris sama besar (24,9%–25,2%). Books memimpin tipis, tidak ada kategori dominan.',
   },
 ];

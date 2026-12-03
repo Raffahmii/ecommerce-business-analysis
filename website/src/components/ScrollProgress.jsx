@@ -1,4 +1,4 @@
-﻿import { motion, useScroll, useSpring, useReducedMotion } from 'motion/react'
+import { motion, useScroll, useSpring, useReducedMotion } from 'motion/react'
 
 export default function ScrollProgress() {
   const { scrollYProgress } = useScroll()

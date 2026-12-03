@@ -54,14 +54,22 @@ html {
 :focus-visible {
   outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 /* Sembunyikan scrollbar horizontal */
 html {
   overflow-x: hidden;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* navbar fixed setinggi 4rem: supaya #anchor tidak tertutup navbar */
+  scroll-padding-top: 4.5rem;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
 
 body {
   @apply bg-white text-ink antialiased font-sans;

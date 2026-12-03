@@ -7,7 +7,7 @@ export const pillars = [
     finding: 'Revenue stabil di kisaran $2 juta/bulan dengan April 2023 parsial. Tidak ada satu hari pun yang benar-benar mendominasi.',
     limitation: 'Periode hanya 13 bulan (Apr 2023 – Apr 2024), jadi tidak bisa klaim seasonality setahun penuh.',
     charts: ['monthly', 'dayOfWeek', 'hour'],
-    sqlRefs: ['q-1', 'q-4a', 'q-4b'],
+    sqlRefs: ['q-2', 'q-4a', 'q-4b'],
   },
   {
     id: 'kategori',
@@ -17,7 +17,7 @@ export const pillars = [
     finding: 'Keempat kategori nyaris kompak — Books memimpin dengan 25,2% revenue. Perbedaan antar kategori tipis.',
     limitation: 'ProductID hanya berisi kode A, B, C, D — bukan produk nyata. Analisis per produk tidak bisa dilakukan.',
     charts: ['category', 'categoryQuartiles'],
-    sqlRefs: ['q-2'],
+    sqlRefs: ['q-7'],
   },
   {
     id: 'diskon',

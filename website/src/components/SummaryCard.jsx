@@ -27,19 +27,22 @@ export default function SummaryCard({ item, index = 0 }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.4, delay: index * 0.06, ease: 'easeOut' }}
-      whileHover={{ y: -2 }}
-      className="group relative rounded-2xl border border-line bg-white p-5 transition-all hover:border-brand-300 hover:shadow-md"
+      whileHover={reduce ? undefined : { y: -3 }}
+      className="group flex items-start gap-4 rounded-2xl border border-line bg-white p-5 transition-all hover:border-brand-300 hover:shadow-md"
     >
-      <div className="flex items-start justify-between">
-        <div className="inline-flex w-9 h-9 rounded-lg bg-brand-100 text-brand-800 items-center justify-center group-hover:bg-brand-700 group-hover:text-white transition-all">
-          <Icon size={16} />
-        </div>
-        <span className="text-[10px] uppercase tracking-wider text-muted font-semibold">
+      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-800 transition-all duration-300 group-hover:scale-105 group-hover:bg-brand-700 group-hover:text-white">
+        <Icon size={20} />
+      </div>
+
+      <div className="min-w-0">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">
           {item.label}
         </span>
+        <p className="mt-1 text-base font-bold leading-snug text-ink">{item.value}</p>
+        {item.note && (
+          <p className="mt-1 text-xs leading-relaxed text-muted">{item.note}</p>
+        )}
       </div>
-      <p className="mt-3 text-base font-bold text-ink leading-tight">{item.value}</p>
-      {item.note && <p className="mt-1 text-xs text-muted">{item.note}</p>}
     </motion.div>
   )
 }

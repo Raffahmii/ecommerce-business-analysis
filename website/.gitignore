@@ -1,24 +1,14 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# Dependencies (JANGAN PERNAH DI-UPLOAD, RATUSAN MB)
+node_modules/
 
-node_modules
-dist
-dist-ssr
-*.local
+# Hasil Build Vite (Bikin repo berat & gak perlu)
+dist/
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# Environment Variables
+.env
+.env.local
+
+# File Sampah
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+*.log
+.vscode/
