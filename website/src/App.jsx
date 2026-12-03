@@ -1,10 +1,38 @@
+import { lazy, Suspense } from 'react'
+import { Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout'
+import Loader from './components/Loader'
+
+const Home          = lazy(() => import('./pages/Home'))
+const SqlExplorer   = lazy(() => import('./pages/SqlExplorer'))
+const ExcelExplorer = lazy(() => import('./pages/ExcelExplorer'))
+const Notebooks     = lazy(() => import('./pages/Notebooks'))
+const DataSet       = lazy(() => import('./pages/DataSet'))
+const NotFound      = lazy(() => import('./pages/NotFound'))
+
+function Loading() {
+  return (
+    <div className="min-h-[60vh] grid place-items-center text-muted text-sm">
+      Memuat…
+    </div>
+  )
+}
+
 export default function App() {
   return (
-    <div className="min-h-screen bg-brand-50 p-10">
-      <h1 className="text-4xl font-bold text-brand-900">Setup OK</h1>
-      <button className="mt-4 rounded-xl bg-brand-700 px-5 py-2.5 text-white hover:bg-brand-800">
-        Tombol Hijau
-      </button>
-    </div>
+    <Loader>
+      <Suspense fallback={<Loading />}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="sql" element={<SqlExplorer />} />
+            <Route path="excel" element={<ExcelExplorer />} />
+            <Route path="notebooks" element={<Notebooks />} />
+            <Route path="data" element={<DataSet />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </Loader>
   )
 }

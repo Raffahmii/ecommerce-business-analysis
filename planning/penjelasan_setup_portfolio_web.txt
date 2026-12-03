@@ -1,0 +1,270 @@
+=====================================================================
+PENJELASAN SETUP PROJECT: portfolio-web
+React + Vite + Tailwind CSS v4
+Website Portfolio & Case Study - E-commerce Business Analysis
+=====================================================================
+
+Lokasi project:
+D:\Proggram_project\Data-Analyst\Project_2026\portfolio-web
+
+Catatan: semua perintah dijalankan di PowerShell (Windows).
+
+
+---------------------------------------------------------------------
+RINGKASAN
+---------------------------------------------------------------------
+Setup ini menyiapkan "rumah" untuk website portfolio sebelum mulai
+ngoding. Isinya:
+
+1. Alat dasar (Node.js, npm, Git) sudah dicek
+2. Project React dibuat dengan Vite
+3. Tailwind CSS v4 terpasang
+4. Warna tema hijau soft sudah jadi token (bisa langsung dipakai)
+5. Library tambahan (router dan ikon) terpasang
+6. Struktur folder rapi sudah dibuat
+7. Aset (chart dan file unduhan) disalin dari project analisis
+8. File vercel.json disiapkan agar routing aman saat deploy
+9. Dites lewat npm run dev dan npm run build
+
+
+---------------------------------------------------------------------
+LANGKAH 0 - CEK PRASYARAT
+---------------------------------------------------------------------
+Perintah:
+    node -v
+    npm -v
+    git --version
+
+Penjelasan:
+- Node.js = mesin untuk menjalankan JavaScript di komputer. Vite dan
+  Tailwind butuh ini.
+- npm = pengelola paket (download library). Ikut terpasang bersama Node.
+- Git = alat pencatat versi kode.
+- Kalau Node terlalu lama, install Node.js LTS terbaru. Error soal
+  versi Node biasanya berarti perlu upgrade.
+
+
+---------------------------------------------------------------------
+LANGKAH 1 - BUAT PROJECT VITE + REACT
+---------------------------------------------------------------------
+Perintah:
+    cd D:\Proggram_project\Data-Analyst\Project_2026
+    npm create vite@latest portfolio-web -- --template react
+    cd portfolio-web
+    npm install
+
+Penjelasan:
+- Vite = build tool yang cepat. Fungsinya menjalankan server
+  pengembangan (npm run dev) dan membuat versi final (npm run build).
+- --template react = project langsung berisi kerangka React.
+- npm install = mengunduh semua dependensi ke folder node_modules.
+- Folder portfolio-web dipisah dari ecommerce-business-analysis supaya
+  folder analisis data tetap bersih.
+
+Opsi: jika portfolio lama (raffaportfolio.vercel.app) sudah berbasis
+Vite + React, route baru bisa ditambahkan di project itu. Langkah
+berikutnya sama saja.
+
+
+---------------------------------------------------------------------
+LANGKAH 2 - PASANG TAILWIND CSS v4
+---------------------------------------------------------------------
+Perintah:
+    npm install tailwindcss @tailwindcss/vite
+
+File vite.config.js:
+    import { defineConfig } from 'vite'
+    import react from '@vitejs/plugin-react'
+    import tailwindcss from '@tailwindcss/vite'
+
+    export default defineConfig({
+      plugins: [react(), tailwindcss()],
+    })
+
+File src/index.css (baris pertama):
+    @import "tailwindcss";
+
+Penjelasan:
+- Tailwind = framework CSS berbasis class (contoh: bg-white,
+  rounded-2xl, text-lg) sehingga styling ditulis langsung di JSX.
+- Di Tailwind v4 cukup 3 hal: install paket, daftarkan plugin di
+  vite.config.js, dan import di CSS.
+- Tailwind v4 TIDAK butuh tailwind.config.js dan postcss.config.js.
+  Konfigurasi dilakukan di file CSS memakai @theme.
+- Pastikan index.css di-import di src/main.jsx (bawaan template sudah
+  ada). Kalau class tidak berefek, biasanya file CSS-nya tidak
+  pernah ter-load.
+
+
+---------------------------------------------------------------------
+LANGKAH 3 - TOKEN WARNA TEMA SOFT GREEN
+---------------------------------------------------------------------
+Isi src/index.css:
+
+    @import "tailwindcss";
+
+    @theme {
+      --color-brand-50:  #F3FAF5;
+      --color-brand-100: #E4F3EA;
+      --color-brand-200: #C9E6D4;
+      --color-brand-300: #A5D4B6;
+      --color-brand-400: #7BBF95;
+      --color-brand-500: #52A374;
+      --color-brand-600: #3F8A5F;
+      --color-brand-700: #336F4E;
+      --color-brand-800: #2A5940;
+      --color-brand-900: #1F4230;
+      --font-sans: "Inter", system-ui, sans-serif;
+    }
+
+    body { @apply bg-white text-[#1E2B24] antialiased; }
+
+Penjelasan:
+- Setiap baris --color-brand-XXX otomatis menjadi class Tailwind,
+  misalnya bg-brand-50, text-brand-900, border-brand-200.
+- Skala 50 (paling muda) sampai 900 (paling tua).
+- Panduan pemakaian:
+    brand-50   : latar section alternatif
+    brand-100  : badge, latar ikon
+    brand-200  : border aksen, divider
+    brand-500  : aksen dekoratif, warna chart utama
+    brand-700  : tombol utama dan link (kontras aman dengan teks putih)
+    brand-900  : judul besar dan footer gelap
+- Teks putih sebaiknya hanya di atas brand-700 atau lebih gelap agar
+  kontrasnya cukup. Brand-500 hanya untuk dekorasi.
+- Font Inter dipakai sebagai font utama dengan cadangan font sistem.
+  Jika ingin Inter benar-benar tampil, tambahkan link Google Fonts
+  di index.html.
+
+
+---------------------------------------------------------------------
+LANGKAH 4 - LIBRARY TAMBAHAN
+---------------------------------------------------------------------
+Perintah:
+    npm install react-router-dom lucide-react
+
+Penjelasan:
+- react-router-dom = pengatur halaman/route. Dipakai untuk dua halaman:
+      /                              -> Home
+      /projects/ecommerce-analysis   -> Case Study
+- lucide-react = kumpulan ikon bergaya tipis dan seragam untuk
+  summary card, tombol, dan navbar.
+
+
+---------------------------------------------------------------------
+LANGKAH 5 - STRUKTUR FOLDER
+---------------------------------------------------------------------
+Perintah:
+    mkdir public\assets\charts, public\downloads
+    mkdir src\data, src\components, src\pages
+    New-Item vercel.json -ItemType File
+
+Hasil struktur:
+
+    portfolio-web/
+    |-- public/
+    |   |-- assets/charts/     gambar chart dan preview dashboard
+    |   `-- downloads/         file yang bisa diunduh pengunjung
+    |-- src/
+    |   |-- data/              konten (project, pilar, insight, dll)
+    |   |-- components/        komponen UI (Lightbox, Card, Navbar, dst)
+    |   |-- pages/             Home.jsx dan CaseStudy.jsx
+    |   |-- App.jsx
+    |   `-- main.jsx
+    |-- index.html
+    |-- vercel.json
+    `-- package.json
+
+Penjelasan:
+- public/ = file statis yang bisa diakses langsung lewat URL.
+  Contoh: public/downloads/file.xlsx -> /downloads/file.xlsx
+- src/data/ = tempat semua isi konten. Mengubah teks atau angka cukup
+  edit file di sini tanpa menyentuh tampilan.
+- src/components/ = potongan UI yang dipakai ulang.
+- src/pages/ = satu file per halaman.
+
+Isi vercel.json:
+    { "rewrites": [ { "source": "/(.*)", "destination": "/index.html" } ] }
+
+Fungsi vercel.json: saat halaman seperti /projects/ecommerce-analysis
+di-refresh atau dibuka langsung lewat link, server mengarahkan ke
+index.html sehingga React Router yang menangani. Tanpa ini hasilnya
+error 404.
+
+
+---------------------------------------------------------------------
+LANGKAH 6 - SALIN ASET DARI PROJECT ANALISIS
+---------------------------------------------------------------------
+Perintah:
+    Copy-Item ..\ecommerce-business-analysis\charts\*.png public\assets\charts\
+    Copy-Item ..\ecommerce-business-analysis\excel\*.xlsx public\downloads\
+    Copy-Item ..\ecommerce-business-analysis\sql\*.sql public\downloads\
+
+Penjelasan:
+- Hanya file yang dipakai website yang disalin (chart, Excel, SQL).
+- JANGAN menyalin folder data/ atau dataset 100.000 baris ke sini.
+  File besar akan membebani repo dan proses build. Dataset tetap di
+  repo analisis atau dibagikan lewat GitHub Releases / link sumber.
+- Jika chart belum jadi, langkah ini dilewati dulu dan memakai gambar
+  placeholder.
+- Nama file asli disesuaikan dengan isi folder charts/ yang sebenarnya.
+
+
+---------------------------------------------------------------------
+LANGKAH 7 - TES SETUP
+---------------------------------------------------------------------
+Isi sementara src/App.jsx:
+
+    export default function App() {
+      return (
+        <div className="min-h-screen bg-brand-50 p-10">
+          <h1 className="text-4xl font-bold text-brand-900">Setup OK</h1>
+          <button className="mt-4 rounded-xl bg-brand-700 px-5 py-2.5
+                             text-white hover:bg-brand-800">
+            Tombol Hijau
+          </button>
+        </div>
+      )
+    }
+
+Perintah:
+    npm run dev       (menjalankan server lokal, biasanya
+                       http://localhost:5173)
+    npm run build     (membuat versi produksi di folder dist)
+
+Cara membaca hasil:
+- Latar hijau pucat + judul hijau tua + tombol hijau berarti Tailwind
+  dan token warna benar.
+- npm run build sukses tanpa error berarti project siap dikembangkan.
+- Jika class tidak berefek, cek: (1) plugin tailwindcss() sudah ada di
+  vite.config.js, (2) @import "tailwindcss" ada di CSS yang di-load,
+  (3) hapus cache lalu jalankan ulang dev server.
+
+
+---------------------------------------------------------------------
+CHECKLIST SEBELUM MULAI NGODING
+---------------------------------------------------------------------
+[ ] npm run dev jalan dan warna hijau tampil
+[ ] npm run build sukses
+[ ] Folder src/data, src/components, src/pages sudah ada
+[ ] vercel.json sudah ada dan terisi
+[ ] Chart dan file unduhan sudah di public/ (atau pakai placeholder)
+
+
+---------------------------------------------------------------------
+LANGKAH BERIKUTNYA (CODING)
+---------------------------------------------------------------------
+1. Buat file konten di src/data/:
+   project.js, pillars.js, insights.js, gallery.js, resources.js
+2. Atur routing di App.jsx (Home dan CaseStudy)
+3. Bangun komponen: Navbar, SummaryCard, KpiCard, PillarSection,
+   InsightCard, Gallery, Lightbox, ResourceList
+4. Susun halaman Home dan CaseStudy
+5. Isi data dari hasil analisis asli (jangan mengarang angka)
+6. Optimasi gambar, responsif, aksesibilitas, SEO
+
+
+=====================================================================
+Dokumen ini hanya mencakup setup lokal project.
+Pembahasan Git/GitHub dan deploy tidak disertakan.
+=====================================================================
